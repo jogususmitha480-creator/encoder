@@ -1,0 +1,50 @@
+# 4-to-2 Encoder using Verilog
+
+## Overview
+
+This project implements a **4-to-2 Encoder** in Verilog HDL.
+An encoder converts one active input line into a binary code at the output.
+
+### Truth Table
+
+| D3 | D2 | D1 | D0 | Y1 | Y0 |
+| -- | -- | -- | -- | -- | -- |
+| 0  | 0  | 0  | 1  | 0  | 0  |
+| 0  | 0  | 1  | 0  | 0  | 1  |
+| 0  | 1  | 0  | 0  | 1  | 0  |
+| 1  | 0  | 0  | 0  | 1  | 1  |
+
+### Files
+
+* `encoder.v` – Verilog design module
+* `encoder_tb.v` – Testbench for simulation
+* `simulation_output.png` – Simulation waveform screenshot
+
+### Software Used
+
+* ModelSim / QuestaSim / Vivado / Icarus Verilog
+* GTKWave (optional)
+
+### How to Run
+
+Using Icarus Verilog:
+
+```bash
+iverilog -o encoder encoder.v encoder_tb.v
+vvp encoder
+gtkwave encoder.vcd
+```
+
+### Expected Output
+
+```
+Time D3 D2 D1 D0 | Y1 Y0
+0    0  0  0  1 | 0  0
+10   0  0  1  0 | 0  1
+20   0  1  0  0 | 1  0
+30   1  0  0  0 | 1  1
+```
+
+### Author
+
+Susmitha Jogu
